@@ -1,0 +1,350 @@
+.main{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.container_title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    height: 50vh;
+}
+.big_title{
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.1;
+
+    /* effet premium */
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.15),
+        0 0 20px rgba(255,214,10,0.25),
+        0 0 40px rgba(255,214,10,0.15);
+
+    /* dégradé luxe */
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #FFD60A,
+        #ffffff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: shine 5s linear infinite;
+}
+
+/* animation lumière */
+@keyframes shine {
+    0%{
+        background-position: -200px;
+    }
+
+    100%{
+        background-position: 200px;
+    }
+}
+
+.container{
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+
+
+
+.box {
+  width: 340px;
+  min-height: 520px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 18px;
+  gap: 18px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20,20,20,0.98) 0%,
+    rgba(10,10,10,0.98) 100%
+  );
+
+  border: 1px solid rgba(255, 214, 10, 0.15);
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  position: relative;
+
+  transition: 0.4s ease;
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    0 0 0 rgba(255,214,10,0);
+}
+
+/* Glow premium */
+.box::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,214,10,0.15),
+    transparent 40%,
+    transparent 60%,
+    rgba(255,214,10,0.08)
+  );
+
+  pointer-events: none;
+}
+
+.box:hover{
+  transform: translateY(-10px);
+
+  border: 1px solid rgba(255, 214, 10, 0.4);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.8),
+    0 0 25px rgba(255,214,10,0.15);
+}
+
+.img {
+  width: 100%;
+  height: 280px;
+
+  object-fit: cover;
+
+  border-radius: 22px;
+
+  transition: 0.4s ease;
+}
+
+.box:hover .img{
+  transform: scale(1.03);
+}
+
+/* CONTENU */
+.list{
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  text-align: center;
+}
+
+.name{
+  font-size: 2rem;
+  font-weight: 800;
+
+  color: white;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+.price{
+  color: #FFD60A;
+
+  font-size: 1rem;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.desc{
+  color: rgba(255,255,255,0.75);
+
+  font-size: 0.95rem;
+
+  line-height: 1.7;
+}
+
+.qt{
+  color: #FFD60A;
+
+  font-weight: 700;
+
+  font-size: 0.95rem;
+}
+
+/* BOUTON */
+.bt{
+  text-align: center;
+  margin-top: auto;
+
+  width: 100%;
+
+  padding: 14px;
+
+  border-radius: 50px;
+
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    #FFD60A,
+    #ffb700
+  );
+
+  color: black;
+
+  font-size: 1rem;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.bt:hover{
+  background: white;
+
+  transform: scale(1.03);
+}
+
+
+/* =========================
+   MOBILE (≤ 480px)
+========================= */
+@media (max-width: 480px) {
+
+  .container_title{
+    height: 30vh;
+    padding: 0 15px;
+  }
+
+  .big_title{
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+
+  .container{
+    flex-direction: column;
+    gap: 25px;
+    padding: 20px 15px 40px;
+  }
+
+  .box{
+    width: 100%;
+    min-height: auto;
+    padding: 15px;
+    border-radius: 22px;
+  }
+
+  .img{
+    height: 220px;
+    border-radius: 18px;
+  }
+
+  .name{
+    font-size: 1.5rem;
+  }
+
+  .price{
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .desc{
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .qt{
+    font-size: 0.9rem;
+  }
+
+  .bt{
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* =========================
+   TABLETTE (≤ 768px)
+========================= */
+@media (max-width: 768px) {
+
+  .container_title{
+    height: 35vh;
+    padding: 0 20px;
+  }
+
+  .big_title{
+    font-size: 3rem;
+  }
+
+  .container{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  .box{
+    width: 320px;
+    min-height: 500px;
+  }
+
+  .img{
+    height: 250px;
+  }
+
+  .name{
+    font-size: 1.7rem;
+  }
+}
+
+
+/* =========================
+   SMALL DESKTOP (769px - 1200px)
+========================= */
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  .container{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  .container_title{
+    height: 40vh;
+  }
+
+  .big_title{
+    font-size: 4rem;
+  }
+
+  .box{
+    width: 320px;
+  }
+
+  .img{
+    height: 260px;
+  }
+}
